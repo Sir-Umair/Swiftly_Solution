@@ -6,6 +6,7 @@ backend/node_modules/
 # Next.js build output
 frontend/.next/
 frontend/out/
+.vercel
 
 # Environment variables (never commit real passwords)
 .env
@@ -13,7 +14,9 @@ frontend/out/
 frontend/.env.local
 backend/.env
 
-# Local fallback inquiry log
+# Local fallback inquiry logs
+data/inquiries.json
+frontend/data/inquiries.json
 backend/data/inquiries.json
 
 # Debug

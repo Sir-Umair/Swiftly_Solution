@@ -1,43 +1,47 @@
 # Swiftify Solutions
 
-Full-stack project cleanly separated into two folders:
+Full-stack Next.js (App Router) agency website with integrated API routes for inquiry submissions.
 
 ```
-frontend/   # Next.js (App Router, JavaScript) responsive agency UI
-backend/    # Express.js (JavaScript) email & inquiry API server
+frontend/   # Next.js (App Router, JavaScript) UI + /api/health & /api/contact routes
+backend/    # Legacy Express.js API reference
+vercel.json # Root Vercel deployment configuration
 ```
 
 - **Official LinkedIn:** `https://www.linkedin.com/company/swiftifysolutions`
 - **Inquiry Recipient Email:** `umairsahib242@gmail.com`
 
-## 1. Run the Backend (`backend/`)
+## Local Development
 
 ```bash
-cd backend
 npm install
-# Copy .env.example to .env and add your Gmail App Password to enable live email sending
 npm run dev
 ```
 
-Runs on `http://localhost:5000`.
-- `GET /api/health` — service status & SMTP readiness
-- `GET /api/contact` — inquiry API info
-- `POST /api/contact` — validates input, applies rate limit & honeypot checks, and emails **`umairsahib242@gmail.com`** via **Nodemailer** (falls back to saving to `backend/data/inquiries.json` + returning a `mailto:` link until SMTP is configured).
+Runs on `http://localhost:3000` (includes `/`, `/pricing`, `/api/health`, and `/api/contact`).
 
-## 2. Run the Frontend (`frontend/`)
+## Deploy on Vercel
 
-```bash
-cd frontend
-npm install
-# Optional: copy .env.example to .env.local if backend runs on a different URL
-npm run dev
-```
+1. Push this repository to GitHub.
+2. Import the repository in Vercel. Leave **Root Directory** at the repository root — `vercel.json` automatically installs workspace dependencies, runs `npm run build`, and serves `frontend/.next`.
+   - *(Alternatively, you may set Root Directory to `frontend` and deploy as a standard Next.js app.)*
+3. Add the following **Environment Variables** in Vercel (Project Settings → Environment Variables) to enable live SMTP email delivery:
+   - `CONTACT_RECIPIENT_EMAIL` (optional, defaults to `umairsahib242@gmail.com`)
+   - `SMTP_HOST` (e.g., `smtp.gmail.com`)
+   - `SMTP_PORT` (`465`)
+   - `SMTP_SECURE` (`true`)
+   - `SMTP_USER` (your SMTP / Gmail address)
+   - `SMTP_PASS` (your Gmail **App Password**)
+   - `SMTP_FROM` (optional, defaults to `"Swiftify Solutions" <SMTP_USER>`)
+   - `NEXT_PUBLIC_SITE_URL` (optional, your custom domain — defaults to your Vercel URL automatically)
+4. Redeploy after adding environment variables.
 
-Runs on `http://localhost:3000` (includes `/` and `/pricing`).
+## Brand Icons / Favicons
 
-## Enable Live Email Delivery to `umairsahib242@gmail.com`
+Matching brand favicons (`favicon.svg`, `favicon.ico`, and `apple-icon.png`) are included in `frontend/public/` and linked via `metadata.icons` in `frontend/src/app/layout.js` so browsers and mobile devices display the Swiftify Solutions icon automatically.
+
+## Enable Live Email Delivery (Gmail)
 
 1. Enable **2-Step Verification** on the Google account.
 2. Create a Gmail **App Password** (Google Account → Security → App passwords).
-3. Copy `backend/.env.example` to `backend/.env` and set `SMTP_USER` and `SMTP_PASS`.
-4. Restart `backend` (`npm run dev`).
+3. Set `SMTP_HOST=smtp.gmail.com`, `SMTP_USER`, and `SMTP_PASS` in your environment (or Vercel Environment Variables).

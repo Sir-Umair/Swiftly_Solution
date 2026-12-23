@@ -1,0 +1,15 @@
+{
+  "name": "swiftify-solutions",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=swiftify-solutions-web",
+    "build": "npm run build --workspace=swiftify-solutions-web",
+    "start": "npm run start --workspace=swiftify-solutions-web",
+    "lint": "npm run lint --workspace=swiftify-solutions-web"
+  }
+}

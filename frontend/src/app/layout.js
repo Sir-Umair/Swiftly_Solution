@@ -1,6 +1,24 @@
 import './globals.css';
 
+function getSiteUrl() {
+  if (process.env.NEXT_PUBLIC_SITE_URL) {
+    return process.env.NEXT_PUBLIC_SITE_URL;
+  }
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  }
+  if (process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL}`;
+  }
+  return 'http://localhost:3000';
+}
+
+export const viewport = {
+  themeColor: '#142D4E',
+};
+
 export const metadata = {
+  metadataBase: new URL(getSiteUrl()),
   title: 'Swiftify Solutions — Strategic Link Building & Digital Authority',
   description:
     'We help businesses and SEO agencies strengthen their online presence through strategic link building, quality editorial placements, and content-driven growth.',
@@ -12,6 +30,14 @@ export const metadata = {
     'white-label SEO outreach',
     'Swiftify Solutions',
   ],
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+    ],
+    shortcut: ['/favicon.ico'],
+    apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
   openGraph: {
     title: 'Swiftify Solutions — Strategic Link Building & Digital Authority',
     description:

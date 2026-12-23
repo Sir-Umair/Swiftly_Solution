@@ -122,8 +122,7 @@ export default function ContactForm({
     const timeoutId = setTimeout(() => controller.abort(), 15000);
 
     try {
-      // Use same-origin /api/contact by default (proxied by Next.js rewrites to backend:5000).
-      // Works seamlessly on localhost, 127.0.0.1, and LAN IPs like 192.168.1.3:3000 with zero CORS issues.
+      // Use same-origin /api/contact handled directly by the Next.js App Router API route.
       const configuredBase = (process.env.NEXT_PUBLIC_API_URL || '').trim().replace(/\/$/, '');
       const endpoint = configuredBase ? `${configuredBase}/api/contact` : '/api/contact';
 
@@ -148,7 +147,7 @@ export default function ContactForm({
       if (!data) {
         setFallbackMailto(buildLocalMailto());
         setServerError(
-          `The inquiry backend server (port 5000) is not responding right now. Start it with "cd backend && npm run dev" or send your inquiry directly to ${SITE_CONFIG.contactEmail} below.`
+          `The inquiry service is not responding right now. Please try again or send your inquiry directly to ${SITE_CONFIG.contactEmail} below.`
         );
         return;
       }
@@ -174,11 +173,11 @@ export default function ContactForm({
       setFallbackMailto(buildLocalMailto());
       if (err && err.name === 'AbortError') {
         setServerError(
-          `The request timed out waiting for the backend server. Please verify the backend is running or email ${SITE_CONFIG.contactEmail} directly below.`
+          `The request timed out waiting for a response. Please try again or email ${SITE_CONFIG.contactEmail} directly below.`
         );
       } else {
         setServerError(
-          `Could not reach the inquiry backend server (make sure "cd backend && npm run dev" is running on port 5000), or click below to email ${SITE_CONFIG.contactEmail} directly.`
+          `Could not reach the inquiry service right now. Please try again or click below to email ${SITE_CONFIG.contactEmail} directly.`
         );
       }
     } finally {
